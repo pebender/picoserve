@@ -55,18 +55,23 @@ use crate::sync::oneshot_broadcast;
 pub use response::response_stream::ResponseSent;
 
 /// Errors arising while handling a request.
-#[derive(Debug)]
+#[derive(Debug, thiserror::Error)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Error<E: io::Error> {
     /// Bad Request from the client
+    #[error("Bad Request from the client")]
     BadRequest,
     /// Error while reading from the socket.
+    #[error("Error while reading from the socket '${0}'")]
     Read(E),
     /// Timeout while reading from the socket.
+    #[error("Timeout while reading from the socket.")]
     ReadTimeout,
     /// Error while writing to the socket.
+    #[error("Error while writing the socket '${0}'")]
     Write(E),
     /// Timeout while writing to the socket.
+    #[error("Timeout while writing to the socket.")]
     WriteTimeout,
 }
 
